@@ -2,7 +2,7 @@
 
 夜里突然多用的电，应该先查设备还是先查排班？这套工具把电表读数整理成可以逐条复核的事件清单。以 2018 年 1 月 20 日为例，01:15 至 08:00 的 27 个时段共用电 1,935.5 kWh，同类日基准为 147.1 kWh。**差额 1,788.4 kWh 值得核查，仅凭电量还不能判断是否浪费。**
 
-[离线模拟练习](demos/智慧工厂数据复核练习.html) · [基线指标](data/processed/metrics.json) · [日历对账](data/processed/anomaly_days.csv) · [事件清单](data/processed/anomaly_events.csv) · [质量检查](data/processed/data_quality_checks.csv)
+[在线演示（四项数据复核练习）](https://gyang510.github.io/smart-factory-analytics/demos/%E6%99%BA%E6%85%A7%E5%B7%A5%E5%8E%82%E6%95%B0%E6%8D%AE%E5%A4%8D%E6%A0%B8%E7%BB%83%E4%B9%A0.html) · [离线 HTML 源码](demos/智慧工厂数据复核练习.html) · [基线指标](data/processed/metrics.json) · [日历对账](data/processed/anomaly_days.csv) · [事件清单](data/processed/anomaly_events.csv) · [质量检查](data/processed/data_quality_checks.csv)
 
 ## 三种复核方式
 
@@ -12,7 +12,7 @@
 | [Streamlit 交互看板](app/dashboard.py) | 复用同一套 Python 分析引擎 | 如何调整电价和参考线、查看全天负荷、补录工况并导出待复核工单？ |
 | Python 分析引擎 | UCI 公开的 35,040 条真实工业记录 | 哪些日期与日历预期有出入？哪些 15 分钟时段偏离同类日基准？补录工况后，还剩多少事件？ |
 
-**先试 1 分钟。** 下载或克隆仓库，双击 [智慧工厂数据复核练习.html](demos/智慧工厂数据复核练习.html)，选择「04 空调用电复核」。初始有 1 起事件，差额 9.00 kWh。点击「初始数据 + 除湿任务」，20:45 的任务把连续三段拆成两个单段，事件数降为 0。再点「初始数据 + 任务与电量」，补齐 21:30 后出现一条新的 30 分钟事件，差额 7.00 kWh。
+**先试 1 分钟。** 直接打开 [在线演示（GitHub Pages）](https://gyang510.github.io/smart-factory-analytics/demos/%E6%99%BA%E6%85%A7%E5%B7%A5%E5%8E%82%E6%95%B0%E6%8D%AE%E5%A4%8D%E6%A0%B8%E7%BB%83%E4%B9%A0.html)（或下载后双击 [智慧工厂数据复核练习.html](demos/智慧工厂数据复核练习.html)），选择「04 空调用电复核」。初始有 1 起事件，差额 9.00 kWh。点击「初始数据 + 除湿任务」，20:45 的任务把连续三段拆成两个单段，事件数降为 0。再点「初始数据 + 任务与电量」，补齐 21:30 后出现一条新的 30 分钟事件，差额 7.00 kWh。
 
 三个入口共用缺测中断、严格超限、工况排除三条规则。HTML 用模拟基准倍数演示单支路高值，Python 用滚动中位数和 MAD 筛查双向偏差。离线 HTML 导出模拟复核明细，看板导出真实数据的时段事件清单。工况例外表是独立的四列输入文件。
 
