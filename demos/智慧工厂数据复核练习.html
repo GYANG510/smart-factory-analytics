@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>智慧工厂工业能耗数据分析与异常用电复核工具（Smart Factory Energy Analytics）｜四项复核练习（模拟数据）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f3;color:#15313a;font:15px/1.65 'Microsoft YaHei',system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;margin:0 auto;padding:30px 26px}header,.actions,.row,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:5px 0 18px}h1{margin:4px 0 5px;font-size:clamp(23px,3.2vw,32px);line-height:1.35}h2{font-size:17px;margin:0}p{margin:6px 0}.eyebrow{font-size:13px;color:#006756;font-weight:700;letter-spacing:1.5px}small,.hint{font-size:13px;color:#53686e}.panel{padding:20px 24px;background:#fff;border:1px solid #d6e1df;border-radius:12px;margin-bottom:15px}.bar{background:#163945;color:white;padding:22px 24px;border-radius:12px;margin-bottom:14px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:10px}.bar div+div{border-left:1px solid #42606a;padding-left:22px}.bar span,.bar small{color:#cbdedb;font-size:13px}.bar b{font-size:26px;display:block;color:#fff;line-height:1.5}.bar b em{font-size:13px;font-weight:400;font-style:normal}.bar div:first-child b{color:#91e1c5}
+button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #bed0cf;border-radius:6px;padding:6px 11px;font-variant-numeric:tabular-nums}button{cursor:pointer;font-size:14px}button:hover,button:focus-visible{background:#e5f4f0;color:#11463b}button.accent{background:#006958;color:#fff;border-color:#006958}button.accent:hover{background:#00483c}input,select{padding:5px 7px}input{width:84px;text-align:right}button:focus-visible,input:focus,select:focus{outline:3px solid #76c8c2;outline-offset:1px}.filters{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:15px}label{font-size:14px;font-weight:600}label input,label select{margin:0 5px;font-weight:400}.key{font-size:12px;gap:15px;justify-content:flex-start}.key span:before{content:'';display:inline-block;background:var(--c);width:11px;height:11px;margin-right:6px;border-radius:2px}svg{display:block;width:100%;min-width:610px}svg text{fill:#475e64;font:13px 'Microsoft YaHei',sans-serif}svg .value{font-weight:bold;fill:#163945}.scroll{overflow-x:auto}#story{margin:8px 0 0;padding:13px 16px;background:#f0f7f5;border-left:3px solid #087462;font-size:14px}#story strong{color:#006453}#story p{margin:2px 0 5px}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;margin:10px 0}td,th{text-align:left;padding:8px 9px;border-bottom:1px solid #dae5e4}th{font-weight:500;font-size:13px;color:#435963;background:#eff5f5}tr.hit{background:#e6f5ef}td:nth-child(4){font-weight:600}td select{min-width:140px}.bad{color:#a23217!important}.high{color:#006452}.muted{color:#64777c}#warn{color:#98360b;font-weight:600}.rules{font-size:14px;color:#435961}details summary{cursor:pointer;font-weight:bold;color:#006454}footer{color:#556b72;font-size:12px;text-align:center;margin:14px}input:invalid{border-color:#b64e22;background:#fff5ef}button:disabled{opacity:.5}
+@media(max-width:700px){main{padding:16px 12px}.panel,.bar{padding:15px}.bar{grid-template-columns:1fr 1fr;gap:16px}.bar div:nth-child(odd){border:0;padding:0}.bar div:nth-child(even){padding-left:14px}.bar b{font-size:23px}.actions{gap:7px}.filters{gap:12px}.hint{line-height:1.6}.key{gap:10px}button{font-size:13px;padding:7px 9px}}
+@media print{body{background:white;zoom:.78}main{padding:0}button,footer{display:none}.panel,.bar{break-inside:avoid}*{print-color-adjust:exact}.scroll{overflow:visible}}
+
+.bar b{overflow-wrap:anywhere} nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#dfe9e7;padding:5px;border-radius:12px;margin:14px 0 21px}
+nav button{border:0;background:transparent;font-weight:600;font-size:15px;color:#37545a;padding:9px 4px;border-radius:8px}
+nav button[aria-pressed=true]{color:#005c51;background:#fff;box-shadow:0 1px 4px #23403c1e}
+.banner{display:flex;align-items:center;justify-content:space-between;color:#36525d;font-weight:600;font-size:13px;letter-spacing:1px}.banner span{color:#067062}.split{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(300px,1.3fr);gap:16px}
+.calcgrid label{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-top:14px}.calcgrid label input{margin:0;width:110px;flex-shrink:0}
+.calcgrid i{font-weight:400;color:#5d7178;font-size:13px;font-style:normal}.calcgrid p{margin-top:17px}
+.bars{margin:22px 0}.track{height:12px;overflow:hidden;border-radius:4px;background:#e8f0ef;margin:5px 0 14px}.track div{height:100%;background:var(--color);border-radius:3px;overflow-wrap:anywhere}.formula{background:#f1f7f5;border-left:3px solid #057462;padding:10px 16px;font-size:14px}.formula p{margin:4px 0}.laberr{font-size:15px;color:#963c17;margin-top:20px}.try{padding:18px 23px}.try p,.try details{font-size:14px}.try summary{font-weight:600;color:#006958;cursor:pointer}.try details{margin-top:7px}.try details p{margin-top:8px}
+.walk{grid-template-columns:repeat(3,1fr);display:grid;gap:16px;padding:0 0 18px}.walk p{font-size:13px;color:#465f66;margin:2px}.walk b{color:#00695f;font-size:15px}.walk>div{border-left:3px solid #b3d4ca;padding:1px 13px}.walk button{margin-top:8px;font-size:13px}
+[hidden]{display:none!important}@media(max-width:760px){.split,.walk{grid-template-columns:1fr;gap:0}.walk{gap:14px}nav{grid-template-columns:1fr 1fr}nav button{font-size:14px}.banner{font-size:12px}.calcgrid label{margin-top:11px}.calcgrid input{font-size:16px}.bar b{font-size:clamp(17px,4.7vw,24px)}.bar small{font-size:12px}.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.try{padding:15px}}
+@media print{nav,.banner,.walk{display:none}.split{grid-template-columns:2fr 3fr}}
+</style></head>
+<body><main>
+<div class="banner"><span>智慧工厂工业能耗数据分析与异常用电复核工具（Smart Factory Energy Analytics）</span>离线练习　·　模拟数据</div>
+<nav aria-label="选择计算练习"><button data-page="0" aria-pressed="true">01　终检与放行</button><button data-page="1" aria-pressed="false">02　设备效率</button><button data-page="2" aria-pressed="false">03　移峰电费</button><button data-page="3" aria-pressed="false">04　空调用电复核</button></nav>
+<div id="other"></div>
+<div id="hvac" hidden>
+
+<header><div><div class="eyebrow">练习 04　/　模拟数据</div><h1>停产时段空调用电异常复核</h1>
+<div class="hint">装配车间 A 区　单条空调支路　20:00–22:00　每段 15 分钟</div></div>
+<div class="actions"><button id="reset">恢复初始数据</button><button id="csv" class="accent">导出复核表 CSV</button></div></header>
+<section class="walk"><div><b>先找出连续的高值</b><p>只看停产、无运行要求且读数有效的时段。超过虚线才算超限，恰好压线的时段不算。</p></div><div><b>再查这段时间有没有任务</b><p>看20:45的除湿任务如何改变判断。电量保持不变，观察连续计数在哪里中断。</p><button id="walk1">初始数据 + 除湿任务</button></div><div><b>最后补上缺失的读数</b><p>在前一步的基础上补齐21:30，再看它能否与21:45合成一条新事件。</p><button id="walk2">初始数据 + 任务与电量</button></div></section>
+
+<section class="bar" aria-live="polite"><div><span>待复核事件</span><b id="events"></b><small id="duration"></small></div><div><span>事件累计电量偏差</span><b id="delta"></b><small>不计作实际节电量</small></div><div><span>筛查阈值</span><b id="cut"></b><small>须严格高于此值</small></div><div><span>电量记录完整率</span><b id="rate"></b><small id="quality"></small></div></section>
+<section class="panel"><div class="row"><h2>支路分段电量　<small>kWh</small></h2><div class="key"><span style="--c:#087668">待复核</span><span style="--c:#cf832c">单段观察</span><span style="--c:#7295b0">未超限</span><span style="--c:#cbd6dc">工况排除</span></div></div>
+<div class="scroll"><svg viewBox="0 0 920 210" id="chart" role="img" aria-label="从20点开始的八段用电量及筛查阈值"></svg></div>
+<div id="story"></div>
+<div class="filters"><label>每段基准<input id="base" type="number" min="0.01" max="999" step="0.01" required value="5">kWh</label><label>基准倍数<input id="factor" min="1" max="5" step="0.01" required type="number" value="1.25"></label><label>最少连续<select id="count"><option>2</option><option>3</option><option>4</option></select>段</label></div>
+<div id="warn" role="alert"></div><p class="hint">初始基准取 4.0、4.5、5.0、5.5、6.0 的中位数。电量与阈值均为模拟值，改动后自动重算。</p>
+</section>
+<section class="panel"><div class="row"><h2>工况与读数</h2><div class="actions"><button id="permit">补录 20:45 除湿任务</button><button id="restore">补录 21:30 电量 8.00 kWh</button></div></div>
+<p class="hint">空白读数表示缺测，零值表示该时段用电量为零。缺测、工况排除、工况待确认及未超限记录均中断连续计数。</p>
+<div class="scroll"><table><thead><tr><th>时段</th><th>电量 (kWh)</th><th>工况</th><th>判断结果</th><th>复核要点</th></tr></thead><tbody id="data"></tbody></table></div>
+<details class="rules"><summary>判定依据与复核流程</summary>
+<p>例外时段即使电量较高也应单列。起点计入本段，终点计入下一段。事件差额等于同一事件中的电量合计减去基准乘以段数，先按原值比较，再按显示精度取舍。</p>
+<p>初始数据中，20:30 至 21:15 的三个时段连续超限。补录 20:45 的除湿任务后，连续计数中断。此时若将 21:30 的缺测值补录为 8.00 kWh，21:30 至 22:00 将形成一条新的待复核事件。以上结果对应初始阈值和连续两段的判定条件。</p>
+<p>班组长核实加班和返工记录，设施人员核对温湿度、设备反馈和运行日程，能源人员记录处置单号及复测结果。本表仅用于离线筛查，未连接生产设备。</p></details>
+</section><footer>模拟数据　 /　 所有计算在本机完成。刷新后恢复初始数据。导出文件保留当前计算结果。</footer>
+</div>
+<template id="calctemplate"><div>
+<header><div><div class="eyebrow"></div><h1></h1><div class="hint"></div></div><div class="actions"><button class="restart">恢复初始数据</button><button class="accent change"></button></div></header>
+<section class="bar" aria-live="polite"></section>
+<div class="split"><section class="panel calcgrid"><h2>调整模拟数据</h2><div class="fields"></div><p class="hint"></p></section>
+<section class="panel explain"><h2></h2><div class="laberr" role="alert" hidden></div><div class="bars"></div><div class="formula"></div></section></div>
+<section class="panel try"><h2>自己算一次</h2><p></p><details><summary>查看原始算例的解法</summary><p></p></details></section>
+<footer>各项练习互相独立　/　所有计算均在本机完成，切换练习保留改动，刷新页面恢复初始数据。</footer>
+</div></template>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id), labels=['停产，无运行要求','生产中','已批准除湿','其他必要运行','工况待确认'],times=Array.from({length:9},(_,i)=>20+Math.floor(i/4)+':'+String((i%4)*15).padStart(2,'0')), original=[13.5,11,8,8.5,7.5,6.25,null,9];
+const fmt=v=>v.toFixed(2), show=v=>Number(v.toFixed(4)).toString(), tone={event:'#087668',single:'#cf832c',low:'#7295b0',skip:'#cbd6dc',missing:'#d7e1e4',unknown:'#cbd6dc'};
+let exportData=[];
+$('data').innerHTML=original.map((v,i)=>'<tr id="tr'+i+'"><td>'+times[i]+'–'+times[i+1]+'</td><td><input type="number" step="0.01" min="0" max="9999" id="v'+i+'" aria-label="'+times[i]+'电量" placeholder="缺测"></td><td><select id="s'+i+'" aria-label="'+times[i]+'工况">'+labels.map((s,j)=>'<option value="'+j+'">'+s+'</option>').join('')+'</select></td><td id="r'+i+'"></td><td id="q'+i+'"></td></tr>').join('');
+function loadSample(){
+$('base').value=5;$('factor').value=1.25;$('count').value=2;
+original.forEach((v,i)=>{$('v'+i).value=v===null?'':fmt(v);$('s'+i).value=i===0?1:i===1?2:0});calc()}
+function metrics(id,val,unit){$(id).innerHTML=val+' <em>'+unit+'</em>'}
+function calc(){
+$('warn').textContent='';$('csv').disabled=false;exportData=[];
+if([...document.querySelectorAll('#hvac input')].some(e=>!e.validity.valid)){
+$('warn').textContent='请检查标红数值。基准 0.01–999，倍数 1–5，电量 0–9999，均最多保留两位小数。';
+['events','duration','delta','cut','rate','quality','story','chart'].forEach(k=>$(k).textContent='');$('csv').disabled=true;
+original.forEach((_,i)=>{$('r'+i).textContent='暂停计算';$('q'+i).textContent='';$('tr'+i).className=''});return}
+const b=Math.round(100*+$('base').value),factor=Math.round(100*+$('factor').value),limit=b*factor,n=+$('count').value;
+const rows=original.map((_,i)=>{let input=$('v'+i).value,v=input===''?null:Math.round(100*+input),code=+$('s'+i).value;return {i,v,code,t:v===null?'missing':code===4?'unknown':code?'skip':v*100>limit?'single':'low'}});
+let events=[],run=[];
+function close(){if(run.length>=n){const id='R'+String(events.length+1).padStart(2,'0');run.forEach(r=>{r.t='event';r.id=id});
+let sum=run.reduce((z,r)=>z+r.v,0),ref=run.length*b;events.push({id,start:run[0].i,end:run[run.length-1].i+1,sum,ref,diff:sum-ref})}run=[]}
+rows.forEach(r=>{if(r.t==='single') run.push(r);else close()});close();
+let valid=rows.filter(r=>r.v!==null).length,eligible=rows.filter(r=>r.code===0&&r.v!==null).length,total=events.reduce((s,e)=>s+e.diff,0),count=rows.filter(r=>r.t==='event').length;
+metrics('events',events.length,'条');$('duration').textContent='累计 '+count*15+' 分钟';metrics('delta',fmt(total/100),'kWh');metrics('cut',show(limit/10000),'kWh');metrics('rate',(valid*12.5).toFixed(1),'%');$('quality').textContent=valid+'/8 段有效，'+eligible+' 段可筛查';
+let m=events.map(e=>'<p><strong>'+e.id+'　'+times[e.start]+'–'+times[e.end]+'</strong>　'+(e.end-e.start)*15+' 分钟，电量 '+fmt(e.sum/100)+' − 基准 '+fmt(e.ref/100)+' = 差额 <strong>'+fmt(e.diff/100)+' kWh</strong>，较基准高 '+show(e.diff/e.ref*100)+'%。</p>').join('');
+let singles=rows.filter(r=>r.t==='single').map(r=>times[r.i]),missing=rows.filter(r=>r.t==='missing').map(r=>times[r.i]),unknown=rows.filter(r=>r.t==='unknown').map(r=>times[r.i]);
+$('story').innerHTML=(m||(eligible?'<strong>没有连续达到 '+n+' 段的超限记录。</strong>':'<strong>没有可筛查的时段，暂时无法判断。</strong>'))+'<div>'+(singles.length?singles.join('、')+' 起始的时段超限，连续段数不足。':'')+(missing.length?missing.join('、')+' 缺测，待补录后复算。':'')+(unknown.length?unknown.join('、')+' 的工况尚需确认。':'')+(events.length?'优先核对加班和除湿记录。':'')+'</div>';
+let top=Math.max(1,limit/10000,...rows.map(r=>r.v/100))*1.22, h=v=>v/top*146;
+let chart='';
+for(let k=0;k<=3;k++){let v=k*top/3,y=170-h(v);chart+='<path d="M58 '+y+' H906" stroke="#e6ecee"/><text x="48" y="'+(y+5)+'" text-anchor="end">'+Number(v.toFixed(1))+'</text>'}
+exportData.push(['来源','时段起点','终点','电量kWh','工况','判断','核对项','基准kWh','倍数','筛查阈值kWh','最少段数','事件编号','该事件差额kWh（仅首段）']);
+rows.forEach(r=>{
+let i=r.i,v=r.v===null?null:r.v/100,x=111+i*106,y=170-h(v||0);
+let msg={event:[r.id+' 待复核','核对工单与运行反馈'],single:['观察','连续段数不足'],low:['未超限',r.v*100===limit?'恰好等于筛查阈值':'保留读数'],skip:['工况排除',r.code===1?'仍在生产':'保留运行依据'],missing:['缺测','待补录，不按零值处理'],unknown:['工况待确认','补录工况后重算']}[r.t];
+$('tr'+i).className=r.t==='event'?'hit':'';$('r'+i).className=r.t==='event'?'high':r.t==='missing'||r.t==='unknown'?'bad':'muted';$('r'+i).textContent=msg[0];$('q'+i).textContent=msg[1];
+let ev=events.find(e=>e.start===i);
+exportData.push(['模拟数据',times[i],times[i+1],v===null?'':fmt(v),labels[r.code],...msg,fmt(b/100),fmt(factor/100),show(limit/10000),n,r.id||'',ev?fmt(ev.diff/100):'']);
+chart+='<rect x="'+(x-29)+'" y="'+y+'" width="58" height="'+(170-y)+'" rx="3" fill="'+tone[r.t]+'"/><text class="value" x="'+x+'" y="'+(y-8)+'" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">'+(v===null?'缺测':fmt(v))+'</text><text x="'+x+'" y="194" text-anchor="middle">'+times[i]+'</text>';
+});
+let line=170-h(limit/10000);$('chart').innerHTML='<path d="M58 '+line+' H906" stroke="#974811" stroke-width="1.7" stroke-dasharray="5 5"/>'+chart+'<path d="M58 '+line+' H906" stroke="#974811" stroke-width="1.5" stroke-dasharray="5 5" opacity=".65"/>';
+}
+$('reset').onclick=loadSample;$('permit').onclick=()=>{$('s3').value=2;calc()};$('restore').onclick=()=>{$('v6').value='8.00';calc()};
+$('hvac').addEventListener('input',calc);$('hvac').addEventListener('change',calc);
+$('csv').onclick=()=>{if(!exportData.length)return;let url=URL.createObjectURL(new Blob(['\ufeff'+exportData.map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}));let a=document.createElement('a');a.href=url;a.download='空调用电复核_模拟数据.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+loadSample();
+
+const cf=(n,m=2)=>n.toLocaleString('zh-CN',{minimumFractionDigits:m,maximumFractionDigits:m}),pc=n=>cf(100*n)+'%',num=n=>cf(n,0);
+const labs=[
+{
+title:'终检结束后，能交付多少件？',desc:'按检测编号统计工作量，按产品编号核对交付量。',chart:'产品去向与数量核对',tip:'首次通过和复测通过的产品均放行。每件复测产品只复测一次，未放行产品统一列为待处理。',
+fields:[['投入件数','件',100,1],['首检通过','件',95],['复测件数','件',3],['复测通过','件',3],['批次电量','kWh',196,0,.01]],
+change:'示例 · 再复测 2 件，仅 1 件通过',example:[100,95,5,4,196],
+ask:'从初始数据出发，把剩下的两件产品也送去复测，只有一件通过。检测工作量、可交付数量和首次通过率分别会怎样变化？',
+ans:'总检测次数变为 105 次，放行 99 件，仍有 1 件待处理。首检通过的依然是 95 件，首次通过率保持 95%。若批次电量不变，单位放行电耗约为 1.98 kWh/件。',
+solve([n,f,r,g,e]){
+if(f>n||r>n-f||g>r)throw Error('请核对件数。首检通过不能超过投入，复测件数不能超过首次未通过件数，复测通过也不能超过复测件数。');
+let t=n+r,k=f+g;
+return {kpi:[['合格放行',num(k),'件','待处理 '+num(n-k)+' 件'],['检测工作量',num(t),'次','含复测 '+num(r)+' 次'],['首次通过率',pc(f/n),'','首检通过 '+num(f)+' 件'],['单位放行电耗',k?cf(e/k):'无放行',k?'kWh/件':'','批次用电 '+cf(e)+' kWh']],
+bars:[['投入产品',n,n,'件'],['首检通过',f,n,'件'],['累计放行',k,n,'件'],['待处理',n-k,n,'件']],lines:['设备工作量 = '+num(n)+' + '+num(r)+' = '+num(t)+' 次。','可放行数量 = '+num(f)+' + '+num(g)+' = '+num(k)+' 件，放行率为 '+pc(k/n)+'。',k?'每件放行电耗 = '+cf(e)+' ÷ '+num(k)+' = '+cf(e/k)+' kWh/件。':'当前没有放行产品，无法计算单位放行电耗。','若除以检测次数，结果为 '+cf(e/t)+' kWh/次，含义已经改变。']}}
+},
+{
+title:'一个班次里，时间损失在哪里？',desc:'将设备停机、速度损失和质量损失换算成分钟，再核对综合效率。',chart:'从计划时间到完全有效时间',tip:'换型和故障时段均计入计划生产时间，两者不重叠。使用同一产品型号和节拍，返工后合格不计入一次合格。',
+fields:[['计划时间','分钟',480,1],['换型时间','分钟',20],['故障停机','分钟',40],['理想节拍','分钟/件',1,.01,.01],['加工数量','件',380,1],['一次合格','件',361]],
+change:'示例 · 只减少 10 分钟停机',example:[480,20,30,1,380,361],
+ask:'如果故障停机从 40 分钟减少到 30 分钟，但加工数量和一次合格数都不变，OEE 会提高吗？在什么假设下能提高约 1.79 个百分点？',
+ans:'仅减少停机时，可用率提高，性能率随之下降，361 分钟完全有效时间未变，OEE 仍为 75.21%。若假定性能率和质量率保持原水平，新增的 10 分钟也用于产出，预计 OEE 约为 77.00%。',
+solve([p,c,b,i,n,q]){
+let t=p-c-b,a=n*i,k=q*i;
+if(t<=0||q>n)throw Error('换型与故障时间合计应小于计划时间，一次合格件数不能超过加工数量。');
+if(a>t+1e-7)throw Error('按此节拍算出的性能率超过 100%。请先核对节拍、产量和停机时长，结果暂不用于效率判断。');
+return {kpi:[['设备综合效率',pc(k/p),'','OEE = A × P × Q'],['可用率 A',pc(t/p),'','运行 '+num(t)+' 分钟'],['性能率 P',pc(a/t),'','理论用时 '+cf(a)+' 分钟'],['质量率 Q',pc(q/n),'','一次合格 '+num(q)+' 件']],
+bars:[['计划生产时间',p,p,'分钟'],['实际运行时间',t,p,'分钟'],['理论加工时间',a,p,'分钟'],['完全有效时间',k,p,'分钟']],lines:['停机损失 = 换型 '+num(c)+' + 故障 '+num(b)+' = '+num(c+b)+' 分钟。','速度损失 = '+num(t)+' − '+num(n)+' × '+i+' = '+cf(Math.max(0,t-a))+' 分钟。','质量损失 = ('+num(n)+' − '+num(q)+') × '+i+' = '+cf(a-k)+' 分钟。','综合效率 = '+cf(k)+' ÷ '+num(p)+' = '+pc(k/p)+'。']}}
+},
+{
+title:'移到低价时段，少用了多少电？',desc:'保持总任务量和效率不变，只比较用电时段对电量电费的影响。',chart:'同一任务的两张电费单',tip:'按日均负荷估算。未转移的负荷仍按高价计算。电价均为假设值，不含需量费用、额外排班与启停成本。',
+fields:[['平均功率','kW',200,0,.01],['每日运行','小时',4,0,.01,24],['高时段电价','元/kWh',1.1,0,.01],['低时段电价','元/kWh',.4,0,.01],['全年执行','天',300,0,1,366],['可转移比例','%',100,0,1,100]],
+change:'示例 · 只转移八成负荷',example:[200,4,1.1,.4,300,80],
+ask:'每天可转移的负荷只有原来的八成。以初始电价和天数计算，全年电量电费减少多少？总用电量是否下降？',
+ans:'每天转移 640 kWh，电费少支出 448 元。全年少支出 134,400 元。任务本身仍每天使用 800 kWh，所以节电量为零。',
+solve([p,h,hi,lo,d,s]){
+if(hi<lo)throw Error('高时段电价应大于或等于低时段电价。');
+let e=p*h,x=e*s/100,w=x*(hi-lo),initial=e*hi;
+return {kpi:[['全年电费减少',cf(w*d/10000,3),'万元','执行 '+d+' 天'],['每日转移电量',cf(x),'kWh','占任务 '+s+'%'],['每日电费减少',cf(w),'元','价差 '+cf(hi-lo)+' 元/kWh'],['每日节电量','0','kWh','任务总电量未变']],
+bars:[['移峰前电量电费',initial,initial,'元/日'],['移峰后电量电费',Math.max(0,initial-w),initial,'元/日'],['电费减少',w,initial,'元/日']],
+lines:['总电量 = '+p+' × '+h+' = '+cf(e)+' kWh/日。','实际转移 = '+cf(e)+' × '+s+'% = '+cf(x)+' kWh/日。','每日电费差 = '+cf(x)+' × ('+hi+' − '+lo+') = '+cf(w)+' 元。','全年可少支出 '+cf(w*d)+' 元。按未取整的中间值计算。']}}
+}
+];
+const pages=labs.map((l,idx)=>{
+const panel=$('calctemplate').content.firstElementChild.cloneNode(true),sel=s=>panel.querySelector(s);
+panel.id='lab'+idx;panel.hidden=idx!==0;$('other').append(panel);
+sel('h1').textContent=l.title;sel('.eyebrow').textContent='练习 0'+(idx+1)+'　/　模拟数据';sel('header .hint').textContent=l.desc;
+sel('.calcgrid p').textContent=l.tip;sel('.explain h2').textContent=l.chart;sel('.try>p').textContent=l.ask;sel('details p').textContent=l.ans;sel('.change').textContent=l.change;
+sel('.fields').innerHTML=l.fields.map(([name,unit,v,min=0,step=1,max=999999],j)=>'<label><span>'+name+' <i>'+unit+'</i></span><input aria-label="'+name+'" id="c'+idx+j+'" type="number" step="'+step+'" min="'+min+'" max="'+max+'" value="'+v+'" required></label>').join('');
+const inputs=[...panel.querySelectorAll('input')];
+function compute(){
+let err=sel('.laberr');try{
+let j=inputs.findIndex(k=>!k.validity.valid);if(j!==-1){let el=inputs[j];throw Error('请检查“'+l.fields[j][0]+'”。输入范围 '+el.min+' 至 '+el.max+'，'+(el.step==='1'?'只允许整数。':'最多保留两位小数。'))}
+let r=l.solve(inputs.map(k=>+k.value));err.hidden=true;
+sel('.bar').innerHTML=r.kpi.map(([k,v,u,s])=>'<div><span>'+k+'</span><b>'+v+' <em>'+u+'</em></b><small>'+s+'</small></div>').join('');
+sel('.bars').innerHTML=r.bars.map(([k,v,m,u],j)=>'<div class="row"><span>'+k+'</span><strong>'+(Number.isInteger(v)?num(v):cf(v))+' '+u+'</strong></div><div class="track"><div style="--color:'+['#34596b','#4a8494','#057869',idx===0?'#b56037':'#086354'][j]+';width:'+(m?100*v/m:0)+'%"></div></div>').join('');
+sel('.formula').innerHTML=r.lines.map(v=>'<p>'+v+'</p>').join('');
+}catch(e){err.textContent=e.message;err.hidden=false;sel('.bars').textContent='';sel('.formula').textContent='';sel('.bar').innerHTML='<div><span>检查输入数据</span><b>暂停计算</b></div>'}}
+function set(v){inputs.forEach((k,j)=>k.value=v[j]);compute()}
+sel('.restart').onclick=()=>{sel('details').open=false;set(l.fields.map(r=>r[2]))};sel('.change').onclick=()=>set(l.example);
+panel.addEventListener('input',compute);compute();return panel});
+pages.push($('hvac'));const nav=[...document.querySelectorAll('nav button')];
+nav.forEach((k,j)=>k.onclick=()=>{pages.forEach((p,i)=>{p.hidden=i!==j;nav[i].setAttribute('aria-pressed',i===j?'true':'false')})});
+$('walk1').onclick=()=>{loadSample();$('permit').click()};$('walk2').onclick=()=>{loadSample();$('permit').click();$('restore').click()};
+</script></body></html>

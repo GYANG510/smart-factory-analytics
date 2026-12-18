@@ -1,0 +1,7 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.png binary
+# 保留原始 UTF-8 BOM、CRLF 和文件末尾，支持跨系统逐字节回归。
+data/processed/*.csv -text
+data/processed/metrics.json -text

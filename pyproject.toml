@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ems-analytics"
+version = "1.0.0"
+description = "智慧工厂工业能耗数据分析与异常用电复核工具（Smart Factory Energy Analytics）"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+app = ["streamlit>=1.68,<2", "plotly>=6.1,<7"]
+
+[project.scripts]
+ems-analytics = "ems_analytics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ems_analytics*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

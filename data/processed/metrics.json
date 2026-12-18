@@ -1,0 +1,157 @@
+{
+  "total_MWh": 959.6,
+  "mean_kW": 109.5,
+  "peak_kW": 628.7,
+  "peak_time": "2018-11-22 09:30",
+  "load_factor": 0.174,
+  "base_load_kW_p5": 11.0,
+  "median_kW": 18.3,
+  "weekend_energy_share": 0.122,
+  "weekend_time_share": 0.285,
+  "night_energy_share": 0.071,
+  "co2_t": 403.8,
+  "co2_intensity_t_per_MWh": 0.421,
+  "load_type": {
+    "Light_Load": {
+      "time_share": 0.516,
+      "energy_share": 0.162,
+      "mean_kW": 34.5
+    },
+    "Medium_Load": {
+      "time_share": 0.277,
+      "energy_share": 0.388,
+      "mean_kW": 153.8
+    },
+    "Maximum_Load": {
+      "time_share": 0.208,
+      "energy_share": 0.449,
+      "mean_kW": 237.1
+    }
+  },
+  "monthly_MWh": [
+    126.2,
+    91.5,
+    80.2,
+    78.8,
+    79.1,
+    65.4,
+    81.7,
+    68.6,
+    57.9,
+    84.7,
+    86.2,
+    59.4
+  ],
+  "monthly_pf": [
+    0.918,
+    0.931,
+    0.929,
+    0.915,
+    0.899,
+    0.893,
+    0.899,
+    0.874,
+    0.867,
+    0.863,
+    0.895,
+    0.923
+  ],
+  "monthly_peak_kW": [
+    612.6,
+    582.0,
+    605.2,
+    556.1,
+    560.2,
+    535.4,
+    486.7,
+    534.8,
+    510.5,
+    557.7,
+    628.7,
+    596.7
+  ],
+  "annual_pf": 0.903,
+  "months_pf_below_std": 7,
+  "monthly_kvarh_excess": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    1.2,
+    0.1,
+    5.0,
+    5.2,
+    8.6,
+    1.1,
+    0.0
+  ],
+  "mean_kvar_loaded": 77.8,
+  "mean_kW_loaded": 189.5,
+  "pf_by_load_type": {
+    "Light_Load": 0.776,
+    "Medium_Load": 0.936,
+    "Maximum_Load": 0.915
+  },
+  "kvarh_reduce_to_90": 0.0,
+  "kvarh_reduce_to_95": 141.3,
+  "kvarh_lag_total_Mvarh": 456.8,
+  "tou": {
+    "峰": {
+      "MWh": 666.3,
+      "share": 0.694,
+      "cost_wan": 66.63
+    },
+    "平": {
+      "MWh": 211.8,
+      "share": 0.221,
+      "cost_wan": 13.77
+    },
+    "谷": {
+      "MWh": 81.6,
+      "share": 0.085,
+      "cost_wan": 2.45
+    }
+  },
+  "tou_total_cost_wan": 82.85,
+  "tou_avg_price": 0.863,
+  "peak_heavy_MWh": 323.1,
+  "shift_scenarios": {
+    "5%": 1.13,
+    "10%": 2.26,
+    "20%": 4.52
+  },
+  "day_mode": {
+    "生产": 276,
+    "部分生产": 31,
+    "停产": 58
+  },
+  "saturday_production": "39/52",
+  "stop_day_median_kWh": 299.9,
+  "stop_day_mean_kW": 12.5,
+  "stop_days_energy_MWh": 18.2,
+  "production_day_median_kWh": 3103.6,
+  "anomaly": {
+    "day_issue_counts": {
+      "公休日停产（符合预期）": 7,
+      "周日/公休日有生产": 27,
+      "工作日生产时间不足": 2,
+      "工作日停产": 5
+    },
+    "weekday_holidays": 15,
+    "weekday_holidays_stopped": 7,
+    "flagged_intervals": 1052,
+    "judged_intervals": 31872,
+    "interval_events": 166,
+    "events_high": 142,
+    "events_low": 24,
+    "events_on_stop_days": 1,
+    "events_by_period": {
+      "夜间0-8点": 17,
+      "白班8-18点": 106,
+      "晚间18-24点": 43
+    },
+    "top10_dev_share": 0.329,
+    "event_dev_MWh_high": 30.5
+  }
+}
